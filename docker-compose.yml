@@ -1,0 +1,22 @@
+services:
+  vuln_target:
+    build: .
+    command: python3 vuln_target.py
+    ports:
+      - "9000:9000"
+      - "8021:8021"
+      - "8022:8022"
+    networks:
+      - netdiscovery
+
+  audit:
+    build: .
+    ports:
+      - "8000:8000"
+    depends_on:
+      - vuln_target
+    networks:
+      - netdiscovery
+
+networks:
+  netdiscovery:

@@ -1,0 +1,243 @@
+# Cahier des charges – Application de découverte et d'analyse réseau
+
+## Objectif
+
+Développer une application de reconnaissance réseau permettant d'automatiser les différentes phases d'identification des services exposés, d'analyse des vulnérabilités et de validation d'accès dans un cadre d'audit de sécurité autorisé.
+
+L'application devra être conçue de manière modulaire afin de permettre l'automatisation progressive de l'ensemble de la chaîne d'analyse, depuis la découverte réseau jusqu'à la génération de rapports.
+
+---
+
+# Architecture technique
+
+## Backend
+
+* Langage : Python
+* Framework API : FastAPI
+* Base de données : MongoDB
+
+## Frontend
+
+* Interface web moderne et responsive.
+* Styling : Tailwind CSS.
+* Architecture modulaire et maintenable.
+* Consommation des API exposées par FastAPI.
+
+---
+
+# Gestion de projet
+
+## Organisation
+
+* Hébergement du code source sur GitHub.
+* Utilisation de GitHub Projects pour :
+
+  * le suivi des tâches ;
+  * la planification des fonctionnalités ;
+  * le suivi de l'avancement du projet.
+
+## Versioning
+
+Bonnes pratiques Git obligatoires :
+
+* Commits fréquents et explicites.
+* Une fonctionnalité = un ou plusieurs commits cohérents.
+* Validation et tests avant chaque fusion.
+* Push systématique après chaque fonctionnalité terminée et testée.
+* Utilisation de branches dédiées pour les développements importants.
+* Historique de développement propre et documenté.
+
+---
+
+# Phase 1 : Découverte et collecte d'informations
+
+## Objectif
+
+Identifier les équipements présents sur le réseau, les services exposés et les vulnérabilités associées.
+
+## Fonctionnalités
+
+### Découverte réseau
+
+* Détection des hôtes actifs.
+* Scan des ports TCP et UDP.
+* Identification des services exposés.
+* Détection des systèmes d'exploitation lorsque possible.
+
+### Banner Grabbing
+
+* Récupération des bannières de services.
+* Identification des versions logicielles.
+* Extraction des informations utiles à l'analyse de sécurité.
+
+### Analyse des vulnérabilités
+
+À partir des services et versions détectés :
+
+* Recherche des vulnérabilités connues.
+* Association avec les identifiants CVE correspondants.
+* Évaluation du niveau de criticité.
+* Enrichissement des résultats via des bases de données publiques.
+
+### Mapping MITRE ATT&CK
+
+Pour chaque vulnérabilité ou service identifié :
+
+* Correspondance avec les techniques MITRE ATT&CK.
+* Affichage des tactiques associées.
+* Identification des vecteurs d'attaque potentiels.
+* Visualisation des relations entre vulnérabilités et techniques.
+
+### Stockage des données
+
+Enregistrement dans MongoDB :
+
+* Hôtes découverts.
+* Ports ouverts.
+* Services détectés.
+* Bannières récupérées.
+* Vulnérabilités identifiées.
+* CVE associées.
+* Correspondances MITRE ATT&CK.
+* Historique des analyses.
+
+---
+
+# Phase 2 : Validation d'accès sur services exposés
+
+## Objectif
+
+Évaluer la robustesse des mécanismes d'authentification des services détectés dans un environnement de laboratoire ou avec autorisation explicite.
+
+## Services concernés
+
+* SSH
+* SFTP
+* FTP
+* SMB
+* Telnet
+* RDP
+* Autres services configurables
+
+## Fonctionnalités
+
+### Tests d'authentification autorisés
+
+À partir des ports ouverts identifiés lors de la phase 1 :
+
+* Vérification de l'accessibilité des services exposés.
+* Détection des mécanismes d'authentification disponibles.
+* Réalisation de tests d'authentification autorisés sur les services configurés.
+* Utilisation de jeux d'identifiants de test préalablement définis et validés dans le cadre de l'audit.
+* Configuration des seuils de tentatives, délais et règles d'exécution.
+* Journalisation complète des résultats.
+* Association des résultats aux hôtes, services et vulnérabilités identifiés.
+* Génération d'un rapport détaillé des accès validés ou refusés.
+
+### Reporting
+
+* Succès et échecs des tests.
+* Horodatage des opérations.
+* Historique des campagnes.
+* Export des résultats.
+* Génération de rapports exploitables.
+
+---
+
+# Phase 3 : Automatisation du workflow
+
+## Objectif
+
+Permettre l'automatisation complète des différentes phases d'analyse afin de réduire les interventions manuelles.
+
+## Chaîne de traitement automatisée
+
+1. Découverte réseau.
+2. Scan des ports.
+3. Identification des services.
+4. Banner grabbing.
+5. Détection des versions.
+6. Recherche des vulnérabilités.
+7. Association des CVE.
+8. Mapping MITRE ATT&CK.
+9. Exécution des tests d'authentification autorisés sur les services configurés.
+10. Génération des rapports.
+11. Archivage des résultats.
+
+## Fonctionnalités complémentaires
+
+* Lancement manuel ou automatique des campagnes.
+* Planification des scans.
+* Gestion de plusieurs cibles ou réseaux.
+* Historique des exécutions.
+* Tableau de bord centralisé.
+* Notifications d'événements importants.
+* Export PDF, CSV et JSON.
+* Recherche et filtrage des résultats.
+* Comparaison entre plusieurs campagnes.
+
+---
+
+# Interface utilisateur
+
+## Tableau de bord
+
+* Vue d'ensemble des campagnes.
+* Nombre d'hôtes détectés.
+* Nombre de services exposés.
+* Vulnérabilités identifiées.
+* Répartition par niveau de criticité.
+
+## Visualisation
+
+* Inventaire des actifs découverts.
+* Vue détaillée des ports et services.
+* Visualisation des correspondances MITRE ATT&CK.
+* Historique des analyses.
+* Filtres avancés et moteur de recherche.
+
+## Rapports
+
+* Consultation des rapports générés.
+* Export multi-format.
+* Historique des exports.
+
+---
+
+# Sécurité
+
+* Authentification des utilisateurs.
+* Gestion des rôles et permissions.
+* Journalisation des actions.
+* Protection des données stockées.
+* Traçabilité complète des opérations.
+* Configuration des cibles autorisées.
+* Respect des règles d'audit et de conformité.
+
+---
+
+# Livrables attendus
+
+* Backend FastAPI documenté.
+* Base MongoDB opérationnelle.
+* Interface web responsive avec Tailwind CSS.
+* Documentation technique complète.
+* Documentation d'installation.
+* Documentation API (Swagger/OpenAPI).
+* Tests unitaires et d'intégration.
+* Déploiement via Docker et Docker Compose.
+* Tableau de bord opérationnel.
+* Gestion du projet et suivi des tâches via GitHub Projects.
+
+---
+
+# Critères de qualité
+
+* Architecture modulaire et évolutive.
+* Code documenté et maintenable.
+* Respect des bonnes pratiques de développement.
+* Tests automatisés.
+* Traçabilité complète des développements.
+* Historique Git propre et cohérent.
+* Commits clairs, réguliers et descriptifs.
+* Push après chaque fonctionnalité validée et testée.
