@@ -1,3 +1,5 @@
 __pycache__/
 *.pyc
 vuln_db.sqlite
+backup/
+backup_complet/
