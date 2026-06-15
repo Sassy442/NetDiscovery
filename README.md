@@ -237,6 +237,35 @@ Dans l'onglet **Rapport** :
 
 ---
 
+## Cyber Kill Chain
+
+L'outil couvre les phases de la Cyber Kill Chain de Lockheed Martin de la reconnaissance jusqu'à l'exfiltration :
+
+| Phase Kill Chain | Action dans NetDiscovery | Résultat |
+|-----------------|--------------------------|----------|
+| **1. Reconnaissance** | Scan Nmap (`127.0.0.1`) | 6 ports ouverts identifiés (21, 22, 8000, 8021, 8022, 9000) |
+| **2. Weaponization** | Préparation des payloads SQLMap (--level/--risk) | Requêtes SQL injectées (boolean, UNION, time-based) |
+| **3. Delivery** | Test d'injection via HTTP (paramètres GET, cookies) | Payloads envoyés aux endpoints `/artist`, `/search`, `/profile` |
+| **4. Exploitation** | SQLMap + Auth brute-force (SSH/FTP) | 6+ injections SQL + identifiants valides trouvés (T1190, T1110) |
+| **5. Installation** | Comptes par défaut/faibles validés | Persistance via T1078 (Valid Accounts) |
+| **6. Command & Control** | *(Hors scope — démo locale)* | — |
+| **7. Actions on Objectives** | Dump base de données + craquage de hashs | 2 tables exfiltrées, 2 mots de passe crackés (T1048) |
+
+### Correspondance MITRE ATT&CK — Cyber Kill Chain
+
+| Kill Chain | Techniques MITRE | Tactiques |
+|------------|-----------------|-----------|
+| Reconnaissance | T1046 (Network Service Scanning) — Nmap | TA0043 — Discovery |
+| Exploitation | T1190 (Exploit Public-Facing Application) — SQLMap | TA0001 — Initial Access |
+| Exploitation | T1110 (Brute Force) — Auth SSH/FTP | TA0006 — Credential Access |
+| Installation | T1078 (Valid Accounts) — Comptes par défaut | TA0003 — Persistence |
+| Exfiltration | T1048 (Exfiltration Over Alternative Protocol) — Dump SQL | TA0010 — Exfiltration |
+| Impact | T1499 (Endpoint Denial of Service) — Time-based SQLi | TA0040 — Impact |
+| Execution | T1059 (Command and Scripting Interpreter) — vsftpd | TA0002 — Execution |
+| Privilege Escalation | T1068 (Exploitation for Privilege Escalation) — OpenSSH | TA0004 — Privilege Escalation |
+
+---
+
 ## API — Documentation Swagger
 
 Une fois le serveur lancé, la documentation interactive est disponible à :
@@ -257,12 +286,9 @@ NetDiscovery/
 │   └── index.html     # Interface web (Tailwind CSS)
 ├── requirements.txt   # Dépendances Python
 ├── start_demo.sh      # Script de lancement
+├── README.md          # Documentation
 ├── Dockerfile         # Build Docker
-├── docker-compose.yml # Orchestration Docker
-├── notes.txt          # Aide-mémoire démo
-├── message.txt        # Cahier des charges
-├── backup_complet/    # Sauvegarde de référence
-└── backup/            # Sauvegardes intermédiaires
+└── docker-compose.yml # Orchestration Docker
 ```
 
 ---
